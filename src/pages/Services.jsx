@@ -23,51 +23,105 @@ import './services.css';
 const services = [
   {
     number: '01',
-    icon: Code2,
-    title: 'Web & Application Development',
+    icon: TrendingUp,
+    title: 'AI, Business Intelligence & Data Analytics',
     description:
-      'Modern, responsive web applications built around business requirements, user expectations and reliable performance.',
-    features: ['Business Websites', 'Web Applications', 'Custom Portals'],
+      'Transform business data into actionable insights through KPI monitoring, reporting, advanced analytics and intelligent solutions.',
+    features: [
+      {
+        title: 'Microsoft Power BI',
+        description:
+          'Interactive dashboards, DAX development, data modelling and enterprise reporting solutions.',
+      },
+      {
+        title: 'Qlik Sense & Qlik Cloud',
+        description:
+          'Application development, dashboard modernisation, cloud migration and automation.',
+      },
+      {
+        title: 'Oracle Analytics & Fusion Data Intelligence',
+        description:
+          'Enterprise reporting, analytics implementation and business performance insights.',
+      },
+      {
+        title: 'Artificial Intelligence Solutions',
+        description:
+          'AI-powered applications, intelligent assistants and enterprise AI integration.',
+      },
+      {
+        title: 'AI-Powered Automation',
+        description:
+          'Automating business processes, workflows and repetitive operational tasks.',
+      },
+      {
+        title: 'Predictive Analytics & Machine Learning',
+        description:
+          'Forecasting, predictive modelling and intelligent decision support.',
+      },
+    ],
   },
   {
     number: '02',
-    icon: Smartphone,
-    title: 'Mobile Experiences',
+    icon: Layers3,
+    title: 'Data Engineering & Cloud Solutions',
     description:
-      'Intuitive mobile experiences that help businesses connect with customers through accessible and easy-to-use applications.',
-    features: ['Mobile Applications', 'Responsive Interfaces', 'App Experiences'],
+      'Build scalable data foundations and connected cloud platforms that help organizations manage, integrate and use their data effectively.',
+    features: [
+      {
+        title: 'Data Engineering & ETL',
+        description:
+          'Scalable data pipelines, ETL/ELT development and data integration.',
+      },
+      {
+        title: 'Cloud Data Solutions',
+        description:
+          'Microsoft Azure, Fabric, Synapse Analytics, Databricks and Google Cloud.',
+      },
+      {
+        title: 'API Integration & Automation',
+        description:
+          'Secure API integration, application connectivity and data synchronisation.',
+      },
+      {
+        title: 'Data Warehousing & Lakehouse',
+        description:
+          'Modern enterprise data architecture and cloud-based data platforms.',
+      },
+      {
+        title: 'Data Quality & Governance',
+        description:
+          'Data validation, quality monitoring and governance solutions.',
+      },
+    ],
   },
   {
     number: '03',
-    icon: Palette,
-    title: 'UI/UX & Product Design',
-    description:
-      'Thoughtful interfaces and user journeys that make digital products easier to understand, navigate and use.',
-    features: ['User Research', 'Interface Design', 'Prototyping'],
-  },
-  {
-    number: '04',
     icon: Settings2,
-    title: 'Custom Software Engineering',
+    title: 'Enterprise Consulting & Managed Services',
     description:
-      'Purpose-built software solutions designed to simplify workflows and support the way your organization operates.',
-    features: ['Custom Solutions', 'API Integration', 'System Architecture'],
-  },
-  {
-    number: '05',
-    icon: ShieldCheck,
-    title: 'Quality Engineering',
-    description:
-      'Structured testing and quality practices that help deliver dependable software and consistent digital experiences.',
-    features: ['Functional Testing', 'Quality Assurance', 'Performance Checks'],
-  },
-  {
-    number: '06',
-    icon: Headset,
-    title: 'Maintenance & Evolution',
-    description:
-      'Ongoing technical support, improvements and optimization to keep digital products useful as business needs evolve.',
-    features: ['Technical Support', 'Enhancements', 'Optimization'],
+      'Support your analytics journey with expert consulting, platform modernisation, ongoing services and specialist technology professionals.',
+    features: [
+      {
+        title: 'BI Migration & Modernisation',
+        description:
+          'Migration across Power BI, Qlik and Oracle analytics platforms.',
+      },
+      {
+        title: 'BI Managed Services',
+        description:
+          'Ongoing development, maintenance, optimisation and technical support.',
+      },
+      {
+        title: 'IT Staff Augmentation',
+        description:
+          'Dedicated BI developers, data engineers and AI professionals.',
+      },
+      {
+        title: 'Enterprise Analytics Consulting',
+        description:
+          'Analytics strategy, architecture, implementation and optimisation.',
+      },
+    ],
   },
 ];
 
@@ -196,7 +250,7 @@ export default function Services() {
       <PageHero
         eyebrow="OUR SERVICES / BRAYNEX INFOTECH"
         title="The expertise to move ideas forward."
-        description="A connected set of digital capabilities — shaped around your goals, your customers and the realities of your business."
+        description="A connected set of data, analytics and technology capabilities — shaped around your goals, your customers and the realities of your business."
       />
 
       {/* INTRODUCTION */}
@@ -207,27 +261,29 @@ export default function Services() {
             <span className="eyebrow">What we bring</span>
 
             <h2 className="section-title">
-              From first idea
+              From business data
               <br />
               <span className="services-heading-accent">
-                to lasting capability.
+                to intelligent decisions.
               </span>
             </h2>
 
             <p className="muted">
-              We combine product strategy, user experience and software
-              engineering into a practical delivery partnership.
-              Choose a focused capability or bring us in to support
-              the complete journey.
+              We bring together business intelligence, data engineering,
+              cloud platforms and artificial intelligence to help
+              organizations turn information into meaningful outcomes.
+              Choose a focused capability or work with us across
+              your analytics journey.
             </p>
 
             <div className="services-tag-list">
-              <span className="pill">Web & application development</span>
-              <span className="pill">Mobile experiences</span>
-              <span className="pill">UI/UX and product design</span>
-              <span className="pill">Custom software engineering</span>
-              <span className="pill">Quality engineering</span>
-              <span className="pill">Maintenance and evolution</span>
+              <span className="pill">Business Intelligence</span>
+              <span className="pill">Microsoft Power BI</span>
+              <span className="pill">Qlik & Oracle Analytics</span>
+              <span className="pill">Artificial Intelligence</span>
+              <span className="pill">Data Engineering</span>
+              <span className="pill">Cloud Solutions</span>
+              <span className="pill">Enterprise Consulting</span>
             </div>
 
             <Link className="btn services-intro-btn" to="/contact">
@@ -261,8 +317,8 @@ export default function Services() {
             </div>
 
             <p className="muted">
-              The right combination of skills and technology can turn
-              complex requirements into practical digital solutions.
+              Explore our core service areas and the specialist
+              capabilities we bring to every business challenge.
             </p>
           </ServiceReveal>
 
@@ -293,10 +349,19 @@ export default function Services() {
 
                     <div className="services-card-features">
                       {service.features.map((feature) => (
-                        <span key={feature}>
-                          <CheckCircle2 size={14} />
-                          {feature}
-                        </span>
+                        <div
+                          className="services-subservice"
+                          key={feature.title}
+                        >
+                          <div className="services-subservice-icon">
+                            <CheckCircle2 size={15} />
+                          </div>
+
+                          <div className="services-subservice-content">
+                            <strong>{feature.title}</strong>
+                            <p>{feature.description}</p>
+                          </div>
+                        </div>
                       ))}
                     </div>
 
@@ -389,9 +454,10 @@ export default function Services() {
             </h2>
 
             <p className="muted">
-              Good technology is not just about writing code.
+              Good technology is not just about tools and platforms.
               It is about understanding people, solving meaningful
-              problems and building solutions that continue to deliver value.
+              problems and building data-driven solutions that
+              continue to deliver value.
             </p>
 
             <Link className="btn services-partnership-btn" to="/about">
@@ -415,7 +481,7 @@ export default function Services() {
               </div>
 
               <div className="services-partnership-label label-design">
-                Design
+                Analytics
               </div>
 
               <div className="services-partnership-label label-engineering">
@@ -448,8 +514,9 @@ export default function Services() {
                 </h2>
 
                 <p>
-                  Have an idea, a challenge or a project in mind?
-                  Let's explore the right technology path together.
+                  Have a data challenge, an analytics requirement or
+                  a project in mind? Let's explore the right technology
+                  path together.
                 </p>
 
                 <Link className="btn services-final-btn" to="/contact">

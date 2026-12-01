@@ -34,6 +34,7 @@ const navigation = [
   { label: 'Industries', path: '/industries' },
   { label: 'Careers', path: '/careers' },
   { label: 'Insights', path: '/insights' },
+  { label: 'Contact', path: '/contact' },
 ];
 
 export function Header() {
@@ -146,10 +147,24 @@ export function Header() {
         </nav>
 
         <div className="shell-header-actions">
-          <Link to="/contact#contact-options-section" className="shell-header-cta">
-            <span>Let's Talk</span>
-            <ArrowUpRight size={16} />
-          </Link>
+          <Link
+  to="/contact"
+  className="shell-header-cta"
+  onClick={(e) => {
+    if (window.location.pathname.replace(/\/+$/, '') === '/contact') {
+      e.preventDefault();
+
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: 'smooth',
+      });
+    }
+  }}
+>
+  <span>Let's Talk</span>
+  <ArrowUpRight size={16} />
+</Link>
 
           <button
             type="button"
@@ -226,6 +241,16 @@ export function SocialRail() {
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const location = useLocation();
+
+  const handleFooterLinkClick = (path) => {
+    if (location.pathname === path) {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth',
+      });
+    }
+  };
 
   const footerLinks = {
     Explore: [
@@ -243,187 +268,224 @@ export function Footer() {
     ],
   };
 
-  return (
-    <footer className="shell-footer">
-      <div className="shell-footer-decoration shell-footer-decoration-one" />
-      <div className="shell-footer-decoration shell-footer-decoration-two" />
-      <div className="shell-footer-grid-pattern" />
 
-      <div className="container shell-footer-container">
-        <section className="shell-footer-top">
-          <div className="shell-footer-intro">
-            <span className="shell-footer-eyebrow">
-              <Sparkles size={14} />
-              BUILD WHAT'S NEXT
-            </span>
+return (
+  <footer className="shell-footer">
+    <div className="shell-footer-decoration shell-footer-decoration-one" />
+    <div className="shell-footer-decoration shell-footer-decoration-two" />
+    <div className="shell-footer-grid-pattern" />
 
-            <h2>
-              Have an idea?
-              <br />
-              <span>Let's make it real.</span>
-            </h2>
+    <div className="container shell-footer-container">
+      <section className="shell-footer-top">
+        <div className="shell-footer-intro">
+          <span className="shell-footer-eyebrow">
+            <Sparkles size={14} />
+            BUILD WHAT'S NEXT
+          </span>
 
-            <p>
-              Thoughtful technology. Meaningful experiences.
-              Digital solutions designed to move your business forward.
-            </p>
+          <h2>
+            Have an idea?
+            <br />
+            <span>Let's make it real.</span>
+          </h2>
 
-            <Link
-              to="/contact#contact-options-section"
-              className="shell-footer-main-cta"
-            >
-              Start a Conversation
-              <span>
-                <ArrowUpRight size={19} />
-              </span>
-            </Link>
-          </div>
+          <p>
+            Thoughtful technology. Meaningful experiences.
+            Digital solutions designed to move your business forward.
+          </p>
 
-          <div className="shell-footer-brand-panel">
-            <div className="shell-footer-logo-wrap">
-              <img
-                src="/assets/brainx-logo.png"
-                alt="Braynex Infotech logo"
-              />
-              <span className="shell-footer-logo-orbit" />
-            </div>
-
-            <h3>BRAYNEX <span>INFOTECH</span></h3>
-
-            <p>
-              Engineering possibilities.
-              <br />
-              Creating digital progress.
-            </p>
-
-            <div className="shell-footer-brand-line">
-              <span />
-              <span />
-              <span />
-            </div>
-          </div>
-        </section>
-
-        <div className="shell-footer-divider">
-          <span />
+         <Link
+  to="/contact"
+  className="shell-footer-main-cta"
+  onClick={(e) => {
+    if (window.location.pathname.replace(/\/+$/, '') === '/contact') {
+      e.preventDefault();
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth',
+      });
+    }
+  }}
+>
+  Start a Conversation
+  <span>
+    <ArrowUpRight size={19} />
+  </span>
+</Link>
         </div>
 
-        <section className="shell-footer-links">
-          <div className="shell-footer-about">
-            <h3>Let's create something meaningful.</h3>
-            <p>
-              We bring strategy, design and engineering together
-              to build dependable digital experiences.
-            </p>
-
-            <div className="shell-footer-socials">
-              <a
-                href="https://www.linkedin.com/company/braynex-infotech-pvt-ltd/"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
-              >
-                <Network size={17} />
-              </a>
-
-              <a
-                href={`mailto:${COMPANY_EMAIL}`}
-                aria-label="Email"
-              >
-                <Mail size={17} />
-              </a>
-
-              <a
-                href={`https://wa.me/${WHATSAPP_NUMBER}`}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="WhatsApp"
-              >
-                <MessageCircle size={17} />
-              </a>
-            </div>
+        <div className="shell-footer-brand-panel">
+          <div className="shell-footer-logo-wrap">
+            <img
+              src="/assets/brainx-logo.png"
+              alt="Braynex Infotech logo"
+            />
+            <span className="shell-footer-logo-orbit" />
           </div>
 
-          {Object.entries(footerLinks).map(([heading, links]) => (
-            <div className="shell-footer-column" key={heading}>
-              <h4>{heading}</h4>
+          <h3>BRAYNEX <span>INFOTECH</span></h3>
 
-              <ul>
-                {links.map((item) => (
-                  <li key={item.path}>
-                    <Link to={item.path}>
-                      <span>{item.label}</span>
-                      <ArrowUpRight size={13} />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <p>
+            Engineering possibilities.
+            <br />
+            Creating digital progress.
+          </p>
 
-          <div className="shell-footer-contact">
-            <h4>Get in touch</h4>
+          <div className="shell-footer-brand-line">
+            <span />
+            <span />
+            <span />
+          </div>
+        </div>
+      </section>
 
-            <a href={`mailto:${COMPANY_EMAIL}`}>
-              <span className="shell-contact-icon">
-                <Mail size={16} />
-              </span>
-              <span>{COMPANY_EMAIL}</span>
+      <div className="shell-footer-divider">
+        <span />
+      </div>
+
+      <section className="shell-footer-links">
+        <div className="shell-footer-about">
+          <h3>Let's create something meaningful.</h3>
+          <p>
+            We bring strategy, design and engineering together
+            to build dependable digital experiences.
+          </p>
+
+          <div className="shell-footer-socials">
+            <a
+              href="https://www.linkedin.com/company/braynex-infotech-pvt-ltd/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+            >
+              <Network size={17} />
             </a>
 
-            <a href={`tel:${COMPANY_PHONE}`}>
-              <span className="shell-contact-icon">
-                <Phone size={16} />
-              </span>
-              <span>{COMPANY_PHONE}</span>
+            <a
+              href={`mailto:${COMPANY_EMAIL}`}
+              aria-label="Email"
+            >
+              <Mail size={17} />
             </a>
 
             <a
               href={`https://wa.me/${WHATSAPP_NUMBER}`}
               target="_blank"
               rel="noreferrer"
+              aria-label="WhatsApp"
             >
-              <span className="shell-contact-icon">
-                <MessageCircle size={16} />
-              </span>
-              <span>Chat on WhatsApp</span>
+              <MessageCircle size={17} />
             </a>
-
-            <Link
-              to="/contact#contact-options-section"
-              className="shell-footer-contact-link"
-            >
-              Contact our team <ArrowUpRight size={15} />
-            </Link>
           </div>
-        </section>
+        </div>
 
-        <div className="shell-footer-bottom">
-          <p>
-            © {year} <strong>Braynex Infotech.</strong> All rights reserved.
-          </p>
+        {Object.entries(footerLinks).map(([heading, links]) => (
+          <div className="shell-footer-column" key={heading}>
+            <h4>{heading}</h4>
 
-          <p className="shell-footer-made">
-            Built with purpose <span>✦</span>
-          </p>
+            <ul>
+              {links.map((item) => (
+                <li key={item.path}>
+                  <Link
+                    to={item.path}
+                    onClick={(e) => {
+                      const currentPath =
+                        window.location.pathname.replace(/\/+$/, '') || '/';
+
+                      const targetPath =
+                        item.path.split('#')[0].replace(/\/+$/, '') || '/';
+
+                      if (currentPath === targetPath) {
+                        e.preventDefault();
+
+                        window.scrollTo({
+                          top: 0,
+                          behavior: 'smooth',
+                        });
+                      }
+                    }}
+                  >
+                    <span>{item.label}</span>
+                    <ArrowUpRight size={13} />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+
+        <div className="shell-footer-contact">
+          <h4>Get in touch</h4>
+
+          <a href={`mailto:${COMPANY_EMAIL}`}>
+            <span className="shell-contact-icon">
+              <Mail size={16} />
+            </span>
+            <span>{COMPANY_EMAIL}</span>
+          </a>
+
+          <a href={`tel:${COMPANY_PHONE}`}>
+            <span className="shell-contact-icon">
+              <Phone size={16} />
+            </span>
+            <span>{COMPANY_PHONE}</span>
+          </a>
 
           <a
-            href="#top"
-            className="shell-back-top"
-            onClick={(e) => {
-              e.preventDefault();
-              window.scrollTo({
-                top: 0,
-                behavior: 'smooth',
-              });
-            }}
+            href={`https://wa.me/${WHATSAPP_NUMBER}`}
+            target="_blank"
+            rel="noreferrer"
           >
-            Back to top <ArrowUpRight size={15} />
+            <span className="shell-contact-icon">
+              <MessageCircle size={16} />
+            </span>
+            <span>Chat on WhatsApp</span>
           </a>
+
+          <Link
+  to="/contact"
+  className="shell-footer-contact-link"
+  onClick={(e) => {
+    if (window.location.pathname.replace(/\/+$/, '') === '/contact') {
+      e.preventDefault();
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth',
+      });
+    }
+  }}
+>
+  Contact our team <ArrowUpRight size={15} />
+</Link>
         </div>
+      </section>
+
+      <div className="shell-footer-bottom">
+        <p>
+          © {year} <strong>Braynex Infotech.</strong> All rights reserved.
+        </p>
+
+        <p className="shell-footer-made">
+          Built with purpose <span>✦</span>
+        </p>
+
+        <a
+          href="#top"
+          className="shell-back-top"
+          onClick={(e) => {
+            e.preventDefault();
+            window.scrollTo({
+              top: 0,
+              behavior: 'smooth',
+            });
+          }}
+        >
+          Back to top <ArrowUpRight size={15} />
+        </a>
       </div>
-    </footer>
-  );
+    </div>
+  </footer>
+);
 }
 
 export function PageHero({ eyebrow, title, description }) {

@@ -1081,3 +1081,58 @@
     transform: none;
   }
 }
+
+/* =========================================
+   SERVICE CATEGORY DETAILS
+   New service titles and descriptions
+   Existing card design and animations retained
+========================================= */
+
+.services-card-features {
+  gap: 15px;
+}
+
+.services-subservice {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.services-subservice-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 2px;
+  color: var(--teal);
+}
+
+.services-subservice-content {
+  min-width: 0;
+}
+
+.services-subservice-content strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.services-subservice-content p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.73rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 380px) {
+  .services-subservice-content strong {
+    font-size: 0.75rem;
+  }
+
+  .services-subservice-content p {
+    font-size: 0.7rem;
+  }
+}
