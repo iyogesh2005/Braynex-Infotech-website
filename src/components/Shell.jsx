@@ -201,8 +201,7 @@ export function SocialRail() {
     {
       label: 'Email Us',
       icon: <Mail size={17} />,
-      href: 'https://mail.google.com/mail/?view=cm&fs=1&to=rajkumar@braynexinfotech.com',
-      external: true,
+      href: `mailto:${COMPANY_EMAIL}`,
     },
     {
       label: 'WhatsApp',
@@ -362,9 +361,7 @@ export function Footer() {
               </a>
 
               <a
-                href="https://mail.google.com/mail/?view=cm&fs=1&to=rajkumar@braynexinfotech.com"
-                target="_blank"
-                rel="noreferrer"
+                href={`mailto:${COMPANY_EMAIL}`}
                 aria-label="Email"
               >
                 <Mail size={17} />
@@ -419,11 +416,7 @@ export function Footer() {
           <div className="shell-footer-contact">
             <h4>Get in touch</h4>
 
-            <a
-              href="https://mail.google.com/mail/?view=cm&fs=1&to=rajkumar@braynexinfotech.com"
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href={`mailto:${COMPANY_EMAIL}`}>
               <span className="shell-contact-icon">
                 <Mail size={16} />
               </span>
