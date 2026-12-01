@@ -22,7 +22,6 @@ import {
 import './Shell.css';
 
 const COMPANY_EMAIL = 'rajkumar@braynexinfotech.com';
-const COMPANY_EMAIL_LINK ='https://mail.google.com/mail/?view=cm&fs=1&to=rajkumar%40braynexinfotech.com';
 const COMPANY_PHONE = '+91 90034 01792';
 const WHATSAPP_NUMBER = '919003401792';
 
@@ -187,8 +186,7 @@ export function SocialRail() {
     {
       label: 'Email Us',
       icon: <Mail size={17} />,
-      href: COMPANY_EMAIL_LINK,
-      external: true,
+      href: `mailto:${COMPANY_EMAIL}`,
     },
     {
       label: 'WhatsApp',
@@ -329,9 +327,7 @@ export function Footer() {
               </a>
 
               <a
-                href={COMPANY_EMAIL_LINK}
-                target="_blank"
-                rel="noreferrer"
+                href={`mailto:${COMPANY_EMAIL}`}
                 aria-label="Email"
               >
                 <Mail size={17} />
@@ -368,11 +364,7 @@ export function Footer() {
           <div className="shell-footer-contact">
             <h4>Get in touch</h4>
 
-            <a
-              href={COMPANY_EMAIL_LINK}
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href={`mailto:${COMPANY_EMAIL}`}>
               <span className="shell-contact-icon">
                 <Mail size={16} />
               </span>
@@ -416,18 +408,18 @@ export function Footer() {
           </p>
 
           <a
-  href="#top"
-  className="shell-back-top"
-  onClick={(e) => {
-    e.preventDefault();
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
-  }}
->
-  Back to top <ArrowUpRight size={15} />
-</a>
+            href="#top"
+            className="shell-back-top"
+            onClick={(e) => {
+              e.preventDefault();
+              window.scrollTo({
+                top: 0,
+                behavior: 'smooth',
+              });
+            }}
+          >
+            Back to top <ArrowUpRight size={15} />
+          </a>
         </div>
       </div>
     </footer>

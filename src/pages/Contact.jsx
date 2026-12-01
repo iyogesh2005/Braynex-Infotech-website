@@ -25,7 +25,7 @@ const contactWays = [
     title: 'Start with a conversation',
     description: 'Tell us about your idea, project or business challenge.',
     value: 'rajkumar@braynexinfotech.com',
-    link: 'https://mail.google.com/mail/?view=cm&fs=1&to=rajkumar%40braynexinfotech.com',
+    link:'mailto:rajkumar@braynexinfotech.com',
     action: 'Send an email',
   },
   {
