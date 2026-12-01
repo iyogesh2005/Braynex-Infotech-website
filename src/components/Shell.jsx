@@ -22,7 +22,7 @@ import {
 import './Shell.css';
 
 const COMPANY_EMAIL = 'rajkumar@braynexinfotech.com';
-const COMPANY_EMAIL_LINK = 'https://mail.google.com/mail/?view=cm&fs=1&to=rajkumar%40braynexinfotech.com';
+const COMPANY_EMAIL_LINK ='https://mail.google.com/mail/?view=cm&fs=1&to=rajkumar%40braynexinfotech.com';
 const COMPANY_PHONE = '+91 90034 01792';
 const WHATSAPP_NUMBER = '919003401792';
 
