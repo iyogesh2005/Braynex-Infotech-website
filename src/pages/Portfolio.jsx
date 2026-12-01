@@ -390,14 +390,7 @@ export default function Portfolio() {
             })}
           </div>
 
-          <PortfolioReveal className="portfolio-note" delay={150}>
-            <span className="portfolio-note-mark">i</span>
-
-            <p>
-              Project visuals and categories on this page are illustrative.
-              They are not presented as completed client case studies.
-            </p>
-          </PortfolioReveal>
+         
 
         </div>
       </section>

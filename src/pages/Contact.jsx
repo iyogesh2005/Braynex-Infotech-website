@@ -12,6 +12,7 @@ import {
   Globe,
   MoveUpRight,
   CheckCircle2,
+  Phone,
 } from 'lucide-react';
 
 import { PageHero } from '../components/Shell';
@@ -23,9 +24,27 @@ const contactWays = [
     label: 'Email',
     title: 'Start with a conversation',
     description: 'Tell us about your idea, project or business challenge.',
-    value: 'hello@brainxinfotech.com',
-    link: 'mailto:hello@brainxinfotech.com',
+    value: 'rajkumar@braynexinfotech.com',
+    link: 'https://mail.google.com/mail/?view=cm&fs=1&to=rajkumar%40braynexinfotech.com',
     action: 'Send an email',
+  },
+  {
+    icon: Phone,
+    label: 'Phone',
+    title: 'Talk to our team',
+    description: 'Call us to discuss your ideas, projects or requirements.',
+    value: '+91 90034 01792',
+    link: 'tel:+919003401792',
+    action: 'Call us',
+  },
+  {
+    icon: MessageCircle,
+    label: 'WhatsApp',
+    title: 'Connect on WhatsApp',
+    description: 'Message us directly and let’s discuss your requirements.',
+    value: '+91 90034 01792',
+    link: 'https://wa.me/919003401792',
+    action: 'Chat on WhatsApp',
   },
   {
     icon: Globe,
@@ -33,7 +52,7 @@ const contactWays = [
     title: 'Connect professionally',
     description: 'Follow our professional updates and connect with our team.',
     value: 'Braynex Infotech',
-    link: 'https://www.linkedin.com/',
+    link: 'https://www.linkedin.com/company/braynex-infotech-pvt-ltd/',
     action: 'Visit LinkedIn',
   },
 ];
@@ -94,7 +113,6 @@ export default function Contact() {
         description="Have an idea, a challenge or a vision for your business? Let's start a conversation and explore what we can build together."
       />
 
-      {/* INTRO SECTION */}
       <section className="section contact-intro-section">
         <div className="container contact-intro-grid">
 
@@ -131,17 +149,8 @@ export default function Contact() {
                 <span>Plan a clear path forward</span>
               </div>
             </div>
-
-            <a
-              href="mailto:hello@brainxinfotech.com"
-              className="btn contact-primary-btn"
-            >
-              Start a conversation
-              <ArrowUpRight size={18} />
-            </a>
           </ContactReveal>
 
-          {/* ANIMATED CONTACT VISUAL */}
           <ContactReveal className="contact-visual-wrap">
             <div className="contact-visual">
 
@@ -187,7 +196,6 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* CONTACT OPTIONS */}
       <section className="section contact-options-section">
         <div className="container">
 
@@ -236,8 +244,16 @@ export default function Contact() {
 
                   <a
                     href={item.link}
-                    target={item.label === 'LinkedIn' ? '_blank' : undefined}
-                    rel={item.label === 'LinkedIn' ? 'noreferrer' : undefined}
+                    target={
+                      item.label === 'LinkedIn' || item.label === 'WhatsApp'
+                        ? '_blank'
+                        : undefined
+                    }
+                    rel={
+                      item.label === 'LinkedIn' || item.label === 'WhatsApp'
+                        ? 'noreferrer'
+                        : undefined
+                    }
                     className="contact-method-link"
                   >
                     {item.action}
@@ -251,7 +267,6 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* PROCESS SECTION */}
       <section className="section contact-process-section">
         <div className="container">
 
@@ -299,7 +314,6 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* FINAL CTA */}
       <section className="section contact-final-section">
         <div className="container">
 
@@ -327,14 +341,6 @@ export default function Contact() {
               </p>
 
               <div className="contact-final-actions">
-                <a
-                  href="mailto:hello@brainxinfotech.com"
-                  className="btn contact-final-btn"
-                >
-                  Talk to our team
-                  <Send size={17} />
-                </a>
-
                 <Link to="/services" className="contact-secondary-link">
                   Explore our services
                   <MoveUpRight size={17} />

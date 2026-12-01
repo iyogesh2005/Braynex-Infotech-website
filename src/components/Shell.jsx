@@ -21,9 +21,10 @@ import {
 
 import './Shell.css';
 
-const COMPANY_EMAIL = 'iyogesh@gmail.com';
-const COMPANY_PHONE = '+918861183388';
-const WHATSAPP_NUMBER = '918861183388';
+const COMPANY_EMAIL = 'rajkumar@braynexinfotech.com';
+const COMPANY_EMAIL_LINK = 'https://mail.google.com/mail/?view=cm&fs=1&to=rajkumar%40braynexinfotech.com';
+const COMPANY_PHONE = '+91 90034 01792';
+const WHATSAPP_NUMBER = '919003401792';
 
 const navigation = [
   { label: 'Home', path: '/' },
@@ -34,7 +35,6 @@ const navigation = [
   { label: 'Industries', path: '/industries' },
   { label: 'Careers', path: '/careers' },
   { label: 'Insights', path: '/insights' },
-  { label: 'Contact', path: '/contact' },
 ];
 
 export function Header() {
@@ -85,7 +85,7 @@ export function Header() {
   }, [menuOpen]);
 
   return (
-    <header className={`shell-header ${scrolled ? 'is-scrolled' : ''}`}>
+    <header id="top" className={`shell-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="shell-header-glow" />
 
       <div className="container shell-nav">
@@ -138,7 +138,7 @@ export function Header() {
           ))}
 
           <Link
-            to="/contact"
+            to="/contact#contact-options-section"
             className="shell-mobile-contact"
             onClick={() => setMenuOpen(false)}
           >
@@ -147,7 +147,7 @@ export function Header() {
         </nav>
 
         <div className="shell-header-actions">
-          <Link to="/contact" className="shell-header-cta">
+          <Link to="/contact#contact-options-section" className="shell-header-cta">
             <span>Let's Talk</span>
             <ArrowUpRight size={16} />
           </Link>
@@ -181,13 +181,14 @@ export function SocialRail() {
     {
       label: 'LinkedIn',
       icon: <Network size={17} />,
-      href: 'https://www.linkedin.com/',
+      href: 'https://www.linkedin.com/company/braynex-infotech-pvt-ltd/',
       external: true,
     },
     {
       label: 'Email Us',
       icon: <Mail size={17} />,
-      href: `mailto:${COMPANY_EMAIL}`,
+      href: COMPANY_EMAIL_LINK,
+      external: true,
     },
     {
       label: 'WhatsApp',
@@ -269,7 +270,10 @@ export function Footer() {
               Digital solutions designed to move your business forward.
             </p>
 
-            <Link to="/contact" className="shell-footer-main-cta">
+            <Link
+              to="/contact#contact-options-section"
+              className="shell-footer-main-cta"
+            >
               Start a Conversation
               <span>
                 <ArrowUpRight size={19} />
@@ -316,7 +320,7 @@ export function Footer() {
 
             <div className="shell-footer-socials">
               <a
-                href="https://www.linkedin.com/"
+                href="https://www.linkedin.com/company/braynex-infotech-pvt-ltd/"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
@@ -325,7 +329,9 @@ export function Footer() {
               </a>
 
               <a
-                href={`mailto:${COMPANY_EMAIL}`}
+                href={COMPANY_EMAIL_LINK}
+                target="_blank"
+                rel="noreferrer"
                 aria-label="Email"
               >
                 <Mail size={17} />
@@ -362,7 +368,11 @@ export function Footer() {
           <div className="shell-footer-contact">
             <h4>Get in touch</h4>
 
-            <a href={`mailto:${COMPANY_EMAIL}`}>
+            <a
+              href={COMPANY_EMAIL_LINK}
+              target="_blank"
+              rel="noreferrer"
+            >
               <span className="shell-contact-icon">
                 <Mail size={16} />
               </span>
@@ -387,7 +397,10 @@ export function Footer() {
               <span>Chat on WhatsApp</span>
             </a>
 
-            <Link to="/contact" className="shell-footer-contact-link">
+            <Link
+              to="/contact#contact-options-section"
+              className="shell-footer-contact-link"
+            >
               Contact our team <ArrowUpRight size={15} />
             </Link>
           </div>
@@ -402,9 +415,19 @@ export function Footer() {
             Built with purpose <span>✦</span>
           </p>
 
-          <Link to="/" className="shell-back-top">
-            Back to top <ArrowUpRight size={15} />
-          </Link>
+          <a
+  href="#top"
+  className="shell-back-top"
+  onClick={(e) => {
+    e.preventDefault();
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    });
+  }}
+>
+  Back to top <ArrowUpRight size={15} />
+</a>
         </div>
       </div>
     </footer>
